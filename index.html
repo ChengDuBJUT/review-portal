@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>课程复习站 · 门户</title>
+  <meta name="description" content="期末复习站统一入口：MySQL、宏观经济学、C 语言、信息检索、概率论与数理统计、马原。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5c4a'/%3E%3Cpath d='M18 22h28v4H18zm0 10h20v4H18zm0 10h13v4H18z' fill='%23fffdf8'/%3E%3C/svg%3E" />
+  <script>
+    /* 尽早应用主题，避免深色下先闪一帧白底 */
+    (function () {
+      try {
+        var saved = localStorage.getItem('portal-theme');
+        var dark = saved ? saved === 'dark'
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261228a" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">期末复习 · 统一入口</div>
+        <h1>课程复习站</h1>
+        <p class="hero-sub">章节精读、刷题练习、学习统计、考试大题——六门课，一个入口。各站进度、错题与笔记只保存在本机浏览器，互不覆盖。</p>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深色模式" aria-pressed="false" title="切换深色 / 浅色">🌙</button>
+    </header>
+
+    <section class="toolbar" aria-label="筛选复习站">
+      <label class="search">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.6-3.6" />
+        </svg>
+        <input id="portal-search" type="search" placeholder="搜索课程、章节或关键词，例如：指针 / 置信区间 / EndNote" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="chips" id="portal-cats" role="tablist" aria-label="按类别筛选"></div>
+    </section>
+
+    <main>
+      <div class="grid" id="portal-grid"></div>
+      <p class="empty hidden" id="portal-empty">没有匹配的复习站，换个关键词试试。</p>
+    </main>
+
+    <footer class="foot">
+      <p>所有站点均为纯静态页面，进度只存本机浏览器；各站使用独立的存储前缀（<code>myq-</code> / <code>macq-</code> / <code>cq-</code> / <code>irq-</code> / <code>prq-</code> / <code>mayq-</code>），互不影响。</p>
+      <p class="foot-meta">
+        <a href="https://github.com/ChengDuBJUT" target="_blank" rel="noopener">GitHub · ChengDuBJUT</a>
+        <span aria-hidden="true">·</span>
+        <span>共 <b id="site-total">0</b> 个复习站</span>
+        <span aria-hidden="true">·</span>
+        <span>新增站点：在 <code>sites.js</code> 登记后推送</span>
+      </p>
+    </footer>
+  </div>
+
+  <script src="sites.js?v=20261228a"></script>
+  <script src="portal.js?v=20261228a"></script>
+</body>
+</html>
